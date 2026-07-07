@@ -1,0 +1,24 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Datos generados en tiempo de ejecucion (logs e imagenes de usuarios)
+backend/datos/auditoria.log
+backend/datos/historial.json
+backend/datos/rostros/*.jpg
+backend/datos/rostros/*.jpeg
+backend/datos/rostros/*.png
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store

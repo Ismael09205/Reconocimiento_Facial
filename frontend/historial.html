@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Acceso - Historial</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- Cabecera de navegacion -->
+  <header class="cabecera">
+    <span class="cabecera__marca">Control de Acceso</span>
+    <nav class="cabecera__nav">
+      <a href="index.html">Acceso</a>
+      <a href="registro.html">Registro</a>
+      <a href="historial.html" class="activo">Historial</a>
+    </nav>
+    <div class="cabecera__estado">
+      <span class="indicador" id="indicador-servidor"></span>
+      <span id="texto-estado">Verificando servidor...</span>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="contenedor-principal">
+
+    <!-- Grid de estadisticas -->
+    <div class="stats-grid" id="contenedor-stats">
+      <div class="stat-item">
+        <div class="stat-item__valor" id="stat-total">-</div>
+        <div class="stat-item__etiqueta">Total eventos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__valor" id="stat-autorizados" style="color:var(--exito)">-</div>
+        <div class="stat-item__etiqueta">Accesos OK</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__valor" id="stat-denegados" style="color:var(--peligro)">-</div>
+        <div class="stat-item__etiqueta">Denegados</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__valor" id="stat-usuarios">-</div>
+        <div class="stat-item__etiqueta">Usuarios registrados</div>
+      </div>
+    </div>
+
+    <!-- Tarjeta de historial de eventos -->
+    <div class="tarjeta">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <p class="tarjeta__titulo">Historial de eventos</p>
+          <p class="tarjeta__subtitulo" style="margin-bottom:0">
+            Registro de todos los accesos y operaciones del sistema.
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <select class="btn btn-secundario" id="select-limite"
+                  style="padding:8px 12px;cursor:pointer;">
+            <option value="25">Ultimos 25</option>
+            <option value="50" selected>Ultimos 50</option>
+            <option value="100">Ultimos 100</option>
+            <option value="200">Ultimos 200</option>
+          </select>
+          <button class="btn btn-primario" id="btn-refrescar">
+            Refrescar
+          </button>
+        </div>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha y hora</th>
+              <th>Tipo</th>
+              <th>Usuario</th>
+              <th>Resultado</th>
+              <th>IP</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-historial">
+            <tr>
+              <td colspan="5" class="texto-centro" style="color:var(--texto-suave)">
+                Cargando...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="pie">Sistema de control de acceso por reconocimiento facial</footer>
+
+  <script src="js/camara.js"></script>
+  <script src="js/historial.js"></script>
+</body>
+</html>

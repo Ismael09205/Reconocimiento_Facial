@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Acceso - Inicio</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- Cabecera de navegacion -->
+  <header class="cabecera">
+    <span class="cabecera__marca">Control de Acceso</span>
+    <nav class="cabecera__nav">
+      <a href="index.html" class="activo">Acceso</a>
+      <a href="registro.html">Registro</a>
+      <a href="historial.html">Historial</a>
+    </nav>
+    <div class="cabecera__estado">
+      <span class="indicador" id="indicador-servidor"></span>
+      <span id="texto-estado">Verificando servidor...</span>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="contenedor-principal">
+
+    <!-- Alerta de error general -->
+    <div class="alerta alerta-error" id="alerta-acceso"></div>
+
+    <!-- Tarjeta principal de validacion -->
+    <div class="tarjeta">
+      <p class="tarjeta__titulo">Validacion de acceso facial</p>
+      <p class="tarjeta__subtitulo">
+        Abre la camara y presiona "Verificar acceso" para reconocer tu rostro.
+      </p>
+
+      <div class="zona-camara">
+        <!-- Visor de la camara -->
+        <div class="visor-camara">
+          <video id="video" playsinline muted></video>
+          <canvas id="canvas-overlay"></canvas>
+
+          <!-- Mensaje cuando la camara esta inactiva -->
+          <div class="visor-camara__placeholder" id="placeholder-camara">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M15 10l4.553-2.07A1 1 0 0121 8.874V15.13a1 1 0 01-1.447.894L15 14M3
+                   8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
+            </svg>
+            <span>Camara inactiva</span>
+          </div>
+
+        </div>
+
+        <!-- Panel de resultado debajo del visor -->
+        <div class="panel-resultado oculto" id="panel-resultado">
+          <span id="texto-resultado"></span>
+          <button type="button" class="btn-cerrar-resultado" id="btn-aceptar-resultado">Aceptar</button>
+        </div>
+
+        <!-- Controles -->
+        <div class="controles">
+          <button class="btn btn-primario" id="btn-abrir-camara">
+            Abrir camara
+          </button>
+          <button class="btn btn-secundario oculto" id="btn-cerrar-camara">
+            Cerrar camara
+          </button>
+          <button class="btn btn-exito" id="btn-validar" disabled>
+            Verificar acceso
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta de informacion -->
+    <div class="tarjeta">
+      <p class="tarjeta__titulo">Como usar el sistema</p>
+      <p class="tarjeta__subtitulo">Pasos para validar tu acceso correctamente.</p>
+      <ol style="padding-left:20px; color:var(--texto-suave); font-size:14px; line-height:2">
+        <li>Asegurate de que el servidor backend este activo (indicador verde arriba).</li>
+        <li>Presiona <strong>Abrir camara</strong> y otorga permiso al navegador.</li>
+        <li>Coloca tu rostro centrado frente a la camara con buena iluminacion.</li>
+        <li>Presiona <strong>Verificar acceso</strong> para tomar la foto y analizar el rostro.</li>
+        <li>El resultado aparece en la parte inferior del visor en verde o rojo.</li>
+      </ol>
+      <p class="mt-16" style="font-size:13px; color:var(--texto-suave)">
+        Si no eres un usuario registrado, ve a la pagina de
+        <a href="registro.html" style="color:var(--primario)">Registro</a>.
+      </p>
+    </div>
+
+  </main>
+
+  <footer class="pie">Sistema de control de acceso por reconocimiento facial</footer>
+
+  <script src="js/camara.js"></script>
+  <script src="js/acceso.js"></script>
+</body>
+</html>

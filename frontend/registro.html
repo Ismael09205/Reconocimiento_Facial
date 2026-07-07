@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Acceso - Registro</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- Cabecera de navegacion -->
+  <header class="cabecera">
+    <span class="cabecera__marca">Control de Acceso</span>
+    <nav class="cabecera__nav">
+      <a href="index.html">Acceso</a>
+      <a href="registro.html" class="activo">Registro</a>
+      <a href="historial.html">Historial</a>
+    </nav>
+    <div class="cabecera__estado">
+      <span class="indicador" id="indicador-servidor"></span>
+      <span id="texto-estado">Verificando servidor...</span>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="contenedor-principal">
+
+    <!-- Tarjeta de registro de nuevo usuario -->
+    <div class="tarjeta">
+      <p class="tarjeta__titulo">Registrar nuevo usuario</p>
+      <p class="tarjeta__subtitulo">
+        Captura el rostro de la persona y asignale un nombre para registrarla en el sistema.
+      </p>
+
+      <!-- Alertas -->
+      <div class="alerta alerta-error" id="alerta-registro"></div>
+
+      <!-- Campo nombre -->
+      <div class="campo">
+        <label for="input-nombre">Nombre completo</label>
+        <input type="text" id="input-nombre" placeholder="Ej: Juan Perez" maxlength="60" />
+      </div>
+
+      <!-- Visor de camara -->
+      <div class="zona-camara">
+        <div class="visor-camara">
+          <video id="video" playsinline muted></video>
+          <canvas id="canvas-overlay"></canvas>
+
+          <!-- Placeholder cuando la camara esta inactiva -->
+          <div class="visor-camara__placeholder" id="placeholder-camara">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M15 10l4.553-2.07A1 1 0 0121 8.874V15.13a1 1 0 01-1.447.894L15
+                   14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
+            </svg>
+            <span>Camara inactiva</span>
+          </div>
+
+          <!-- Vista previa de la captura -->
+          <img id="imagen-preview" class="oculto"
+               style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
+               alt="Vista previa del rostro capturado" />
+
+          <div class="visor-resultado" id="visor-resultado"></div>
+        </div>
+
+        <!-- Controles de camara y captura -->
+        <div class="controles">
+          <button class="btn btn-primario" id="btn-abrir-camara">
+            Abrir camara
+          </button>
+          <button class="btn btn-secundario oculto" id="btn-cerrar-camara">
+            Cerrar camara
+          </button>
+          <button class="btn btn-secundario oculto" id="btn-capturar">
+            Capturar foto
+          </button>
+          <button class="btn btn-secundario oculto" id="btn-repetir">
+            Tomar otra
+          </button>
+          <button class="btn btn-exito oculto" id="btn-registrar" disabled>
+            Registrar usuario
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta de usuarios registrados -->
+    <div class="tarjeta">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <div>
+          <p class="tarjeta__titulo">Usuarios registrados</p>
+          <p class="tarjeta__subtitulo" style="margin-bottom:0">
+            Lista de personas registradas en el sistema.
+          </p>
+        </div>
+        <button class="btn btn-secundario" id="btn-actualizar-lista">
+          Actualizar
+        </button>
+      </div>
+
+      <!-- Alerta acciones sobre usuarios -->
+      <div class="alerta alerta-exito" id="alerta-usuarios"></div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Archivo</th>
+              <th>Tamano</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-usuarios">
+            <tr>
+              <td colspan="5" class="texto-centro" style="color:var(--texto-suave)">
+                Cargando...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="pie">Sistema de control de acceso por reconocimiento facial</footer>
+
+  <script src="js/camara.js"></script>
+  <script src="js/registro.js"></script>
+</body>
+</html>
